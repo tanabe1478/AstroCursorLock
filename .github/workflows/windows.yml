@@ -20,7 +20,7 @@ jobs:
         working-directory: dist
         run: |
           $sum = (Get-FileHash AstroCursorLock.exe).Hash.ToLowerInvariant()
-          "$sum  AstroCursorLock.exe" | Set-Content SHA256SUMS.txt -Encoding ascii
+          "$sum  AstroCursorLock.exe`n" | Set-Content SHA256SUMS.txt -Encoding ascii -NoNewline
       - uses: actions/upload-artifact@v6
         with:
           name: portable
