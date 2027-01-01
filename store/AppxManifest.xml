@@ -7,7 +7,7 @@
     <Logo>Assets\orbit50.png</Logo>
   </Properties>
   <Resources><Resource Language="ja-JP"/><Resource Language="en-US"/></Resources>
-  <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.15063.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
+  <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
   <Applications>
     <Application Id="AstroCursorLock" Executable="AstroCursorLock.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="AstroCursorLock" Description="Cursor boundary for ASTRONEER on Steam" BackgroundColor="#13213A" Square150x150Logo="Assets\orbit150.png" Square44x44Logo="Assets\orbit44.png"/>

@@ -27,3 +27,5 @@
 Privacy URL: https://github.com/tanabe1478/AstroCursorLock/blob/main/PRIVACY.md
 
 審査向け説明案：The runFullTrust capability is required for a standard Win32 desktop tray utility that checks the foreground window and constrains mouse movement via WH_MOUSE_LL while the Steam game is active. No elevation, injection, input recording or network access. Exit via tray menu. This is an independent utility, not an official game product.
+
+MSIX 版は Store の受領要件に合わせ Windows 10 バージョン 1809（ビルド 17763）以降を対象とします。単体 exe の対応条件とは異なります。
