@@ -19,8 +19,10 @@ def find(labels, parent=0):
     raise AssertionError(labels)
 
 def click(panel, label):
-    h, _ = find([label], panel)
-    assert u.PostMessageW(h, 0xf5, 0, 0)  # BM_CLICK
+    grid = u.FindWindowExW(panel, 0, None, None)
+    assert grid
+    h, _ = find([label], grid)
+    assert u.PostMessageW(h, 0xf5, 0, 0)  # BM_CLICK on native buttons
     time.sleep(.2)
 
 try:

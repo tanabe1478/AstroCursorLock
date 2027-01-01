@@ -12,7 +12,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: .\build.cmd
       - run: python ui_test.py
       - run: ./store/pack.ps1
@@ -21,7 +21,7 @@ jobs:
         run: |
           $sum = (Get-FileHash AstroCursorLock.exe).Hash.ToLowerInvariant()
           "$sum  AstroCursorLock.exe" | Set-Content SHA256SUMS.txt -Encoding ascii
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: portable
           path: |
@@ -34,7 +34,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: portable
       - run: sha256sum --check SHA256SUMS.txt

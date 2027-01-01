@@ -49,8 +49,8 @@ partial class LockWindow {
   var grid=new TableLayoutPanel{AutoSize=true,ColumnCount=2,Padding=new Padding(18)};
   panel.Controls.Add(grid);
   state=new Label{AutoSize=true,Anchor=AnchorStyles.Left,ForeColor=Color.Aquamarine};
-  toggle=new Button{AutoSize=true};toggle.Click+=(s,e)=>Toggle();
-  var lang=new Button{Text=ja?"English":"日本語",AutoSize=true};
+  toggle=new Button{AutoSize=true,FlatStyle=FlatStyle.System};toggle.Click+=(s,e)=>Toggle();
+  var lang=new Button{FlatStyle=FlatStyle.System,Text=ja?"English":"日本語",AutoSize=true};
   lang.Click+=(s,e)=>{ja=!ja;panel.Close();Labels();ShowPanel();};
   var keys=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=180};
   for(int i=8;i<=11;i++)keys.Items.Add("Ctrl + Alt + F"+i);
