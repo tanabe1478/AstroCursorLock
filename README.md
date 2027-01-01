@@ -2,7 +2,7 @@
 
 Steam 版 **ASTRONEER** のプレイ中、マウスカーソルが隣のモニターに飛び出すのを防ぐ Windows 用ツールです。
 
-**[⬇ AstroCursorLock.exe をダウンロード](https://github.com/tanabe1478/AstroCursorLock/releases/latest/download/AstroCursorLock.exe)**　｜　[配布ページ](https://github.com/tanabe1478/AstroCursorLock/releases/latest)
+**[⬇ AstroCursorLock.exe をダウンロード](https://github.com/tanabe1478/AstroCursorLock/releases/latest/download/AstroCursorLock.exe)**　｜　[使い方 / English](https://tanabe1478.github.io/astro-cursor-lock/)　｜　[配布ページ](https://github.com/tanabe1478/AstroCursorLock/releases/latest)
 
 Windows 10（1703 以降）/ 11・64ビット版向け。**必要なのは `.exe` 1個だけ**です。インストールや管理者権限は不要です。
 
@@ -14,8 +14,9 @@ Windows 10（1703 以降）/ 11・64ビット版向け。**必要なのは `.exe
 
 | やりたいこと | 操作 |
 |---|---|
+| 設定 | 通知アイコンを右クリック → **設定**。日本語・英語と切り替えキー（Ctrl + Alt + F8〜F11）は終了まで変更できます。 |
 | 一時停止・再開 | **Ctrl + Alt + F10** または通知アイコンをダブルクリック |
-| 完全に終了 | 通知アイコンを右クリック → **終了** |
+| 完全に終了 | 通知アイコンを右クリック → **終了**（設定画面の × は画面を閉じるだけです） |
 | 削除 | 終了してからダウンロードしたファイルを削除 |
 
 ## 常駐中に何をしているの？
@@ -32,4 +33,4 @@ Windows 10（1703 以降）/ 11・64ビット版向け。**必要なのは `.exe
 - **ダウンロードできない**：配布ページを開き、「Assets」の `AstroCursorLock.exe` を選びます。
 - **Windows に警告が出た**：電子署名のない個人制作ソフトです。警告を無理に解除せず、配布元を確認してください。不安な場合は実行しないでください。
 
-[動作の詳細・ファイルの照合方法](DEVELOPMENT.md) · [ソースコード](AstroCursorLock.cs)
+[プライバシー](PRIVACY.md) · [動作の詳細・ファイルの照合方法](DEVELOPMENT.md) · [ソースコード](AstroCursorLock.cs)
