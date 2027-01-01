@@ -1,6 +1,7 @@
 # Two monitors, left secondary. Simulate moves only, never clicks.
 import ctypes as c, time, subprocess as sp, pathlib
 u=c.windll.user32
+ja=(c.windll.kernel32.GetUserDefaultUILanguage() & 1023)==17
 u.SetProcessDpiAwarenessContext(-4)
 h=int(sp.check_output(['powershell','-NoProfile','-Command','(Get-Process Astro-Win64-Shipping).MainWindowHandle.ToInt64()']))
 assert h and u.GetForegroundWindow()==h,'Run with ASTRONEER foreground'
@@ -16,8 +17,8 @@ def probe(x,expected):
  a=pos();time.sleep(.045);b=pos();print(x,a,b);assert (a[0]==0 and b[0]>=0) if expected==0 else abs(a[0]-expected)<=1
 try:
  probe(-80,-80);probe(120,120)
- p=sp.Popen([str(pathlib.Path(__file__).with_name('AstroCursorLock.exe'))]);time.sleep(.55)
- hwnd=u.FindWindowW(None,'AstroCursorLock - 固定中');assert hwnd
+ p=sp.Popen([str(pathlib.Path(__file__).parent.joinpath("dist","AstroCursorLock.exe"))]);time.sleep(.55)
+ hwnd=u.FindWindowW(None,'AstroCursorLock - 固定中' if ja else 'AstroCursorLock - Locked');assert hwnd
  pid=c.c_ulong();u.GetWindowThreadProcessId(hwnd,c.byref(pid));assert pid.value==p.pid
  for x in (-80,120,-800,240,-1):probe(x,max(x,0))
  for expected in (-80,0,-80,0):

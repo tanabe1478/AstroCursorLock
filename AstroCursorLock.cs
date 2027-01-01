@@ -5,7 +5,7 @@ using System.Windows.Forms;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-class LockWindow : Form {
+partial class LockWindow : Form {
  [StructLayout(LayoutKind.Sequential)] struct Rect { public int left,top,right,bottom; }
  [DllImport("user32.dll")] static extern bool SetProcessDpiAwarenessContext(IntPtr value);
  [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
@@ -62,36 +62,31 @@ class LockWindow : Form {
  string UpdateClip(){
   IntPtr h=GetForegroundWindow();Rect r;Point origin=Point.Empty;
   if(!Target(h)||!GetClientRect(h,out r)||r.right<2||r.bottom<2||!ClientToScreen(h,ref origin)){
-   Release();return paused?"一時停止中":"待機中";
+   Release();return paused?L("一時停止中","Paused"):L("待機中","Waiting");
   }
   r.left=origin.X;r.top=origin.Y;r.right+=origin.X;r.bottom+=origin.Y;
   if(hook==IntPtr.Zero)hook=SetWindowsHookEx(14,callback,GetModuleHandle(null),0);
-  if(hook==IntPtr.Zero)return "固定失敗";
+  if(hook==IntPtr.Zero)return L("固定失敗","Lock failed");
   active=h;bounds=r;
   Point pos;if(GetCursorPos(out pos))Clamp(pos.X,pos.Y);
-  return "固定中";
+  return L("固定中","Locked");
  }
- void RefreshLock(){string label="AstroCursorLock - "+UpdateClip();if(tray.Text!=label){tray.Text=label;Text=label;}}
- void Toggle(){paused=!paused;pause.Text=(paused?"再開":"一時停止")+(hotkey?"  Ctrl+Alt+F10":"");RefreshLock();}
  protected override void WndProc(ref Message m){if(m.Msg==0x312 && m.WParam.ToInt32()==1){Toggle();return;}base.WndProc(ref m);}
  public LockWindow(){
   callback=OnMouse;
   Text="AstroCursorLock.Control";ShowInTaskbar=false;
-  hotkey=RegisterHotKey(Handle,1,0x4003,(int)Keys.F10);
-  var menu=new ContextMenuStrip();menu.Items.Add("ASTRONEER 専用").Enabled=false;
-  menu.Items.Add(pause);pause.Click+=(s,e)=>Toggle();menu.Items.Add("終了",null,(s,e)=>Close());
-  tray.ContextMenuStrip=menu;tray.Icon=SystemIcons.Application;tray.DoubleClick+=(s,e)=>Toggle();
-  paused=true;Toggle();tray.Visible=true;
+  InitTray();
   timer.Interval=15;timer.Tick+=(s,e)=>RefreshLock();timer.Start();
  }
- void Cleanup(){timer.Stop();Release();if(hotkey && IsHandleCreated)UnregisterHotKey(Handle,1);tray.Dispose();timer.Dispose();}
- [STAThread] static void Main(){
+ void Cleanup(){timer.Stop();Release();if(panel!=null)panel.Dispose();if(hotkey && IsHandleCreated)UnregisterHotKey(Handle,1);tray.Dispose();timer.Dispose();}
+ [STAThread] static void Main(string[] args){
   bool first;using(var guard=new Mutex(true,"Local\\AstroCursorLock.Tanab",out first)){
-   if(!first)return;
+   if(!first){MessageBox.Show(L("すでに起動しています。通知アイコンを右クリックしてください。","Already running. Right-click the tray icon."),"AstroCursorLock");return;}
    SetProcessDpiAwarenessContext(new IntPtr(-4));Application.EnableVisualStyles();
    Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
    using(var w=new LockWindow()){
     w.FormClosed+=(s,e)=>Application.ExitThread();
+    if(args.Length==1 && args[0]=="--settings")w.ShowPanel();
     try{Application.Run();}finally{w.Cleanup();}
    }
   }
