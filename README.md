@@ -1,36 +1,38 @@
 # AstroCursorLock
 
-Steam 版 **ASTRONEER** のプレイ中、マウスカーソルが隣のモニターに飛び出すのを防ぐ Windows 用ツールです。
+**English** · [日本語](README.ja.md)
 
-**[⬇ AstroCursorLock.exe をダウンロード](https://github.com/tanabe1478/AstroCursorLock/releases/latest/download/AstroCursorLock.exe)**　｜　[使い方 / English](https://tanabe1478.github.io/astro-cursor-lock/)　｜　[配布ページ](https://github.com/tanabe1478/AstroCursorLock/releases/latest)
+Keep your mouse cursor inside **ASTRONEER** on Steam, even when you play with multiple monitors. Switch to another app with **Alt + Tab** and the cursor moves freely again.
 
-Windows 10（1703 以降）/ 11・64ビット版向け。**必要なのは `.exe` 1個だけ**です。インストールや管理者権限は不要です。
+**[Download AstroCursorLock.exe](https://github.com/tanabe1478/AstroCursorLock/releases/latest/download/AstroCursorLock.exe)** · [User guide](https://tanabe1478.github.io/astro-cursor-lock/) · [Latest release](https://github.com/tanabe1478/AstroCursorLock/releases/latest)
 
-## 使い方
+The portable `.exe` runs on 64-bit Windows 10 (version 1703 or later) and Windows 11. No installation or administrator privileges required.
 
-1. 上のリンクからファイルを保存し、**ダブルクリック**します。
-2. 画面は開きません。時計の横の **∧** を開き、アイコンにマウスを重ねて「AstroCursorLock」と表示されれば起動済みです。
-3. ゲームに戻ると自動で固定します。**Alt + Tab** で別のアプリに移ると解除されます。
+## Get started
 
-| やりたいこと | 操作 |
+1. Download `AstroCursorLock.exe` and double-click it.
+2. No window opens. Click **∧** next to the clock and hover over the tray icon to confirm it says **AstroCursorLock**.
+3. Switch to ASTRONEER. The cursor lock activates automatically while the game is in the foreground.
+
+| To… | Do this |
 |---|---|
-| 設定 | 通知アイコンを右クリック → **設定**。日本語・英語と切り替えキー（Ctrl + Alt + F8〜F11）は終了まで変更できます。 |
-| 一時停止・再開 | **Ctrl + Alt + F10** または通知アイコンをダブルクリック |
-| 完全に終了 | 通知アイコンを右クリック → **終了**（設定画面の × は画面を閉じるだけです） |
-| 削除 | 終了してからダウンロードしたファイルを削除 |
+| Pause or resume | Press **Ctrl + Alt + F10** (default) or double-click the tray icon. |
+| Change the language or shortcut | Right-click the tray icon → **Settings**. Choose English or Japanese and Ctrl + Alt + F8 through F11. Changes last until you exit. |
+| Quit | Right-click the tray icon → **Exit**. The × button only closes Settings. |
+| Remove the portable version | Exit the app and delete the downloaded file. |
 
-## 常駐中に何をしているの？
+## What runs in the background?
 
-ゲームを閉じた後も、ツールは**待機中**になります。Windows 起動時に自動で立ち上がる設定は追加しません。
+After you close the game, AstroCursorLock stays in the tray in **Waiting** mode. It does not add itself to Windows startup.
 
-- **待機中**：最前面のウィンドウが ASTRONEER かどうかを確認します。ほかのアプリの画面内容は読み取りません。
-- **ゲーム中**：Windows からマウスの移動先を受け取り、ゲーム画面の外へ出る移動だけを端で止めます。別のアプリに移ると、移動の監視を解除します。
-- **記録・送信なし**：マウス操作や入力した文字を保存せず、ネット通信もしません。キーボードは一時停止用の組み合わせを Windows に登録するだけです。ゲーム本体やセーブデータも変更しません。
+- **While waiting**, it checks whether ASTRONEER is in the foreground. It does not read the contents of other windows.
+- **While playing**, it stops the cursor at the edge of the game window. It stops monitoring mouse movement when you switch away.
+- **No recording or network access.** The app does not log mouse activity or keystrokes. Windows handles the shortcut. The app does not modify game files or saves.
 
-## 困ったときは
+## Troubleshooting
 
-- **別の画面へ移れない**：まず **Ctrl + Alt + F10** で一時停止してください。ショートカットが競合する場合は Alt + Tab で切り替え、通知アイコンから停止できます。
-- **ダウンロードできない**：配布ページを開き、「Assets」の `AstroCursorLock.exe` を選びます。
-- **Windows に警告が出た**：電子署名のない個人制作ソフトです。警告を無理に解除せず、配布元を確認してください。不安な場合は実行しないでください。
+- **Can't reach your other monitor?** Press **Ctrl + Alt + F10** or your chosen shortcut. If another app uses the same shortcut, press **Alt + Tab** and pause from the tray menu.
+- **Download link not working?** Open the [latest release](https://github.com/tanabe1478/AstroCursorLock/releases/latest) and select `AstroCursorLock.exe` under **Assets**.
+- **Windows shows a warning?** The portable executable is unsigned. Check the download source and [verify the file](DEVELOPMENT.md#verify-a-download). If you're unsure, don't run it.
 
-[プライバシー](PRIVACY.md) · [動作の詳細・ファイルの照合方法](DEVELOPMENT.md) · [ソースコード](AstroCursorLock.cs)
+[Privacy](PRIVACY.md) · [How it works and how to build it](DEVELOPMENT.md) · [Source code](AstroCursorLock.cs)
